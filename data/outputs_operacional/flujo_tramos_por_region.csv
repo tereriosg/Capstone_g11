@@ -1,0 +1,6 @@
+region_origen,BRA,CEAM,EUR,NAM,SAM
+BRA,24,0,2,0,24
+CEAM,0,2,0,2,1
+EUR,4,0,6,0,4
+NAM,12,3,1,5,15
+SAM,5,0,2,7,32

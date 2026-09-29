@@ -1,0 +1,287 @@
+% Rúbrica: 44 puntos — el problema se enuncia con claridad, con contexto y
+% motivación; objetivo y entregable definidos; y «una discusión y un análisis
+% detallado de los datos disponibles, con indicadores pertinentes (KPIs)».
+% Las cifras de este capítulo salen del análisis propio en `data/`
+% (notas_datos_operacionales.md, notas_datos_economicos.md,
+% hallazgos_principales.md) y son reproducibles con los scripts de esa carpeta.
+
+\section{Estructura del problema}
+
+El diseño de un itinerario de carga involucra dos decisiones entrelazadas. Por un
+lado, debe determinarse \textbf{qué vuelos opera cada avión}: qué tramos, en qué
+orden y cuántas veces durante la semana. Por otro, debe decidirse \textbf{cómo se
+asigna la carga} a los vuelos programados. Ninguna de las dos puede resolverse de
+forma aislada: no tiene sentido volar un tramo que nadie llenará, ni comprometer
+carga en un vuelo que no existe.
+
+La operación es \textbf{cíclica y semanal}: el itinerario se repite
+indefinidamente, sin fecha de inicio ni de término, y cada avión describe una
+rotación que debe cerrar sobre sí misma, de modo que la posición en la que
+termina la semana le permita comenzar la siguiente.
+
+\subsection{Restricciones operacionales}
+
+La construcción de las rotaciones está sujeta a restricciones que no admiten
+excepción: un tiempo mínimo en tierra entre vuelos consecutivos de un mismo avión
+(50 minutos si sólo se reabastece combustible, 90 si llega lleno y sale lleno, 70
+en el resto de los casos); escalas técnicas en PTY y SID, donde el avión aterriza
+sólo para reabastecerse; un límite de \textbf{9,0 horas} de vuelo continuo; y una
+ventana de mantenimiento por avión durante la cual permanece inmovilizado.
+
+A esto se suma una capa legal: un avión sólo puede operar un tramo si su operador
+tiene derechos de tráfico en los países de origen y destino, por lo que
+\textbf{no todos los aviones son intercambiables}.
+
+\subsection{Restricciones comerciales y criterio económico}
+
+La aerolínea mantiene compromisos de frecuencia mínima en determinadas rutas. La
+demanda, además, no es un agregado semanal libremente distribuible: la carga se
+genera día a día, y las toneladas disponibles un martes no pueden transportarse
+un viernes.
+
+El criterio económico introduce la dificultad más sutil. La rentabilidad debe
+evaluarse \textbf{a nivel de red completa} y no vuelo por vuelo: un tramo puede
+ser individualmente deficitario --- incluso volar vacío como posicionamiento ---
+y aun así justificarse si coloca al avión donde capturará carga rentable más
+adelante. Al mismo tiempo, no toda la demanda merece ser servida: hay carga cuya
+tarifa no alcanza a cubrir el costo de moverla.
+
+\section{Datos disponibles}
+
+El estudio se apoya en once conjuntos de datos que describen una instancia
+representativa de planificación semanal. La semana de referencia comienza el
+lunes 2 de marzo de 2026 a las 00:00 UTC y dura 168 horas; los tiempos están en
+UTC, los pesos en toneladas métricas y los montos en dólares estadounidenses.
+La Tabla~\ref{tab:datos} resume cada archivo y el rol que cumple en el modelo.
+
+\begin{table}[H]
+\centering
+\caption{Conjuntos de datos disponibles y su rol en el problema.}
+\label{tab:datos}
+\small
+\begin{tabular}{@{}lp{5.1cm}p{4.3cm}@{}}
+\toprule
+\textbf{Archivo} & \textbf{Contenido} & \textbf{Rol} \\
+\midrule
+\texttt{fleet.csv}          & 19 aviones, operador asignado y capacidad & Recurso a rutear \\
+\texttt{airports.csv}       & 44 aeropuertos, país y región & Nodos de la red \\
+\texttt{legs\_catalog.csv}  & 151 tramos dirigidos, duración y distancia & Arcos admisibles \\
+\texttt{demand\_weekly.csv} & 57 OD, toneladas, tarifa y frecuencia mínima & Ingreso y servicio \\
+\texttt{demand\_daily.csv}  & Desglose diario de la demanda & Dimensión temporal \\
+\texttt{traffic\_rights.csv}& Derechos por operador y país & Factibilidad legal \\
+\texttt{interchange\_airports.csv} & Soporte operativo propio por operador & Factibilidad operativa \\
+\texttt{maintenance.csv}    & Una ventana por avión & Indisponibilidad \\
+\texttt{cost\_params.csv}   & Combustible, costo horario y \emph{handling} & Función objetivo \\
+\texttt{landing\_fees.csv}  & Tasa de aterrizaje por aeropuerto & Función objetivo \\
+\texttt{ops\_rules.yaml}    & Reglas operativas de la red & Restricciones duras \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Análisis de los datos}
+
+Esta sección sintetiza el análisis exploratorio realizado sobre los once
+archivos. El detalle completo, los scripts que lo reproducen y la totalidad de
+las figuras generadas están disponibles en el repositorio del proyecto; en el
+Anexo~\ref{anexo:figuras} se incluyen las figuras complementarias.
+
+\subsection{La red es hub-and-spoke y fuertemente asimétrica}
+
+La Figura~\ref{fig:red} muestra la red completa. MIA concentra \textbf{40 de los
+151 tramos} del catálogo (26,5\%), muy por encima del siguiente aeropuerto, VCP,
+con 28 (Figura~\ref{fig:grado}). El desglose del
+hub es en sí mismo asimétrico: 30 salidas contra 10 llegadas.
+
+Más relevante para el modelo es la direccionalidad: \textbf{sólo 20 de los 131
+pares de aeropuertos tienen tramo en ambos sentidos}, y 111 lo tienen en uno
+solo. Un avión que llega a un aeropuerto puede no tener cómo volver por el mismo
+tramo, lo que condiciona directamente la construcción de rotaciones cíclicas y
+obliga a que el modelo contemple cadenas de retorno por caminos distintos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/op_red_tramos.png}
+\caption{Red de tramos del catálogo sobre los 44 aeropuertos. La concentración
+en torno a MIA refleja la arquitectura \emph{hub \& spoke}.}
+\label{fig:red}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/op_grado_aeropuertos.png}
+\caption{Grado por aeropuerto en el catálogo de tramos. MIA domina con 40
+tramos, seguido de VCP (28) y UIO (20).}
+\label{fig:grado}
+\end{figure}
+
+\subsection{Anomalía: tres tramos exceden el límite de vuelo continuo}
+
+La duración de los tramos tiene media 4,18 h y mediana 3,58 h, con una
+distribución bimodal (Figura~\ref{fig:block}): un grupo regional de 0,7 a 6 h y
+un grupo largo de 7 a 9,5 h que toca el hub o cruza a Europa y Cabo Verde.
+
+Tres tramos --- MIA--MVD (9,08 h), SID--EZE (9,5 h) y SID--MVD (9,25 h) ---
+\textbf{superan las 9,0 h} de \texttt{max\_continuous\_block\_hours}. Al cruzarlos
+con la demanda se confirma que ninguno corresponde a un OD con demanda directa,
+de modo que excluirlos del conjunto de tramos programables tiene bajo impacto
+inmediato sobre el servicio. La consistencia interna de los datos respalda que el
+límite es real y no un error de redondeo: la capacidad de combustible a plena
+carga (9\,800 gal) menos la reserva (1,5 h $\times$ 930 gal/h) da 8\,405 gal
+útiles, que a 930 gal/h equivalen a 9,04 h, exactamente el límite declarado.
+
+\pendiente{confirmar con el profesor o el ayudante si estos tres tramos son un
+error de datos o una excepción válida, y dejar constancia de la respuesta acá.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/op_block_hours.png}
+\caption{Distribución de la duración de los tramos. La línea marca el límite de
+9,0 h de vuelo continuo.}
+\label{fig:block}
+\end{figure}
+
+\subsection{El operador más barato es el más restringido}
+
+La flota está concentrada en dos operadores: AND y SUR suman 15 de los 19 aviones
+(79\%), mientras BRA y PAC tienen dos cada uno. La Tabla~\ref{tab:operadores}
+cruza esa composición con el costo por hora de bloque y con la cobertura de
+derechos de tráfico.
+
+\begin{table}[H]
+\centering
+\caption{Flota, costo y alcance legal por operador. El costo horario incluye
+4\,250 USD/h de combustible, igual para toda la flota.}
+\label{tab:operadores}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Operador} & \textbf{Aviones} & \textbf{Payload} & \textbf{Costo} &
+\textbf{\emph{Handling}} & \textbf{Tramos} \\
+ & & (t) & (USD/h) & (USD/t) & \textbf{factibles} \\
+\midrule
+PAC & 2 & 102 & 7\,550 & 42 & 121 / 151 \\
+BRA & 2 & 102 & 8\,050 & 52 & 151 / 151 \\
+SUR & 7 & 366 & 8\,500 & 39 & 151 / 151 \\
+AND & 8 & 418 & 8\,700 & 44 & 148 / 151 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+PAC tiene el costo más bajo por hora de bloque y por eso resulta elegido como
+operador factible más barato en la mayoría de las rutas rentables. Pero carece de
+derechos de tráfico en Alemania, Bélgica, Cabo Verde, Guatemala, Guyana y México,
+lo que deja \textbf{10 OD de demanda fuera de su alcance --- 741,7 t semanales,
+un 5,5\% de la demanda total} --- y le resta un 20\% del catálogo de tramos
+(Figura~\ref{fig:derechos}). Con sólo dos aviones, la conclusión práctica es que
+PAC conviene concentrarlo donde es barato \emph{y} tiene derechos, dejando el
+resto a operadores más caros.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/op_traffic_rights.png}
+\caption{Derechos de tráfico por operador y país.}
+\label{fig:derechos}
+\end{figure}
+
+\subsection{La demanda está muy concentrada y no es libremente distribuible}
+
+Los 57 OD se agrupan en cuatro regiones comerciales (NB 33, NAM 15, EUR 7, DOM
+2). La distribución de toneladas semanales es fuertemente sesgada --- media 235 t,
+mediana 34 t, máximo 4\,307 t en BOG$\rightarrow$MIA
+(Figura~\ref{fig:demanda}) ---: unas pocas rutas concentran la mayor parte del
+volumen. El ingreso potencial, si se sirviera el 100\% de la demanda techo,
+asciende a \textbf{USD 20,8 millones semanales}, concentrado en NB (12,9 M) y NAM
+(5,2 M); EUR aporta poco volumen pero exhibe la tarifa más alta por kilo
+(4,08 USD/kg promedio frente a 1,4--2,0 en el resto).
+
+Tres rasgos de la demanda condicionan el modelo:
+
+\begin{itemize}
+  \item \textbf{25 de los 57 OD tienen compromiso de frecuencia mínima}, lo que
+        los convierte en restricciones duras y no sólo en oportunidades de ingreso.
+  \item \textbf{17 de los 57 OD no tienen tramo directo} en el catálogo y sólo
+        pueden servirse encadenando tramos, de modo que la lógica de conexión es
+        obligatoria y no un refinamiento posterior.
+  \item La demanda diaria es pareja entre días (1\,418--2\,347 t, mínimo domingo y
+        máximo viernes), pero \textbf{32 de los 57 OD operan en sólo tres días} de
+        la semana, lo que perfila la distribución temporal de la capacidad.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/ec_demanda_hist.png}
+\caption{Distribución de la demanda semanal por par origen-destino.}
+\label{fig:demanda}
+\end{figure}
+
+\subsection{Rentabilidad preliminar por ruta}
+
+Cruzando demanda, duración de tramos, costos horarios, \emph{handling} y tasas de
+aterrizaje, y usando en cada ruta el operador factible más barato, se obtiene un
+ranking preliminar de margen para los 40 OD con tramo directo
+(Figura~\ref{fig:margen}). Las cuatro rutas más rentables son las que alimentan
+el hub con mayor volumen: BOG--MIA (USD 3,26 M semanales de margen estimado),
+UIO--MIA (1,61 M), MIA--BOG (0,84 M) y MIA--UIO (0,80 M). En el otro extremo,
+\textbf{7 de las 40 rutas arrojan margen estimado negativo} --- VCP--LIM,
+SCL--BOG, SCL--MIA, MVD--BOG, LAX--MIA, VCP--UIO y MIA--EZE ---, todas de bajo
+tonelaje y tarifa baja.
+
+Esta estimación supone que se dedica la capacidad necesaria para mover toda la
+demanda semanal del OD en tramos directos, sin considerar reposicionamiento,
+ocupación parcial ni \emph{interchange}. Es un ranking relativo para priorizar,
+no un costo de itinerario real: eso sólo lo entrega el modelo de optimización.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/int_margen_ruta.png}
+\caption{Margen semanal estimado por ruta directa, con el operador factible más
+barato en cada una.}
+\label{fig:margen}
+\end{figure}
+
+\subsection{Orden de magnitud y filtros preliminares}
+
+La demanda techo total (13\,377 t semanales) equivale a unas 13,5 veces la
+capacidad de \emph{payload} de la flota completa (988 t). Con 168 h semanales por
+avión, esto sugiere que \textbf{el problema no está limitado por horas de vuelo
+disponibles}, sino por la conectividad del grafo, los derechos de tráfico y la
+factibilidad de la rotación cíclica. Es una hipótesis a confirmar con el modelo,
+no una conclusión cerrada.
+
+Del análisis se desprenden tres filtros preliminares: excluir los tres tramos que
+exceden el límite de vuelo continuo, construir un grafo de tramos factibles
+separado por operador, y marcar explícitamente los 17 OD que requieren conexión.
+
+\section{Indicadores de desempeño preliminares}
+
+La Tabla~\ref{tab:kpis} reúne los indicadores con los que se propone evaluar un
+itinerario, todos calculables con los datos disponibles.
+% La rúbrica pide KPIs explícitos. Revisar que cada uno sea medible con los
+% datos disponibles y coherente con la función objetivo.
+
+\begin{table}[H]
+\centering
+\caption{KPIs preliminares propuestos para evaluar un itinerario.}
+\label{tab:kpis}
+\small
+\begin{tabular}{@{}p{4.5cm}p{4.2cm}p{4.0cm}@{}}
+\toprule
+\textbf{Indicador} & \textbf{Definición} & \textbf{Para qué sirve} \\
+\midrule
+Margen neto de la red & Ingresos por carga transportada menos costos
+operacionales & Función objetivo; criterio principal \\
+Demanda servida & Toneladas transportadas sobre demanda techo (13\,377 t) &
+Nivel de servicio comercial \\
+Factor de ocupación & Toneladas transportadas sobre capacidad ofrecida &
+Eficiencia del uso de la flota \\
+Utilización de flota & Horas de bloque voladas sobre horas disponibles &
+Holgura operacional \\
+Proporción de vuelos \emph{ferry} & Tramos volados vacíos sobre total &
+Costo del reposicionamiento \\
+Cumplimiento de frecuencias & Rutas que cumplen \texttt{min\_weekly\_freq} sobre
+las 25 comprometidas & Factibilidad comercial \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\pendiente{decidir cuáles de estos KPIs son los principales y cuáles
+secundarios, y justificar brevemente la elección en función del objetivo.}

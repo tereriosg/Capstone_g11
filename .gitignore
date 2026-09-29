@@ -1,0 +1,31 @@
+# Privado
+Chat grupal hasta 28.09/
+CLAUDE.md
+.claude/
+
+# Duplicados y comprimidos
+*.zip
+Datos/
+
+# Material del curso
+Programa/
+Proyecto/Proyectos ofrecidos/
+I1 2026-1.pdf
+
+# Pesados
+Presentacion/*.pdf
+
+# Sistema, Python y LaTeX
+.DS_Store
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gzClases/
+.Rhistory
+
+Clases/

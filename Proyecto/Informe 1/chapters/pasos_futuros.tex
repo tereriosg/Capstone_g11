@@ -1,0 +1,96 @@
+% Parte de los 25 puntos de «Conclusiones»: «se mencionan los próximos pasos
+% detallados, con planificación clara y apoyados de una Carta Gantt».
+% Las fechas de los hitos del curso salen del calendario del semestre.
+
+El trabajo restante se organiza según las tres etapas de complejidad creciente
+que define el enunciado del proyecto.
+
+\section{Etapa 1: Modelo base de la red}
+
+Construir un modelo que decida simultáneamente qué vuelos opera cada avión y cómo
+se llenan de carga, incorporando las restricciones fundamentales: capacidad de
+transporte, balance de flota de modo que cada aeronave describa un recorrido
+cerrado, satisfacción de la demanda por par origen-destino y conservación de la
+carga en tránsito.
+
+\pendiente{detallar qué se espera tener listo al cierre de esta etapa --- modelo
+formulado, implementado y resuelto sobre la instancia, con una solución factible
+de referencia.}
+
+\section{Etapa 2: Realismo operacional}
+
+Incorporar las restricciones que hacen la planificación ejecutable: tiempos
+mínimos de conexión en tierra, derechos de tráfico, escalas técnicas, límite de
+duración de vuelo continuo, ventanas de mantenimiento y frecuencias mínimas
+comprometidas. Estas restricciones no sólo acotan el espacio de soluciones, sino
+que modifican la estructura del problema, por lo que se evaluará su impacto tanto
+en la calidad de las soluciones como en el desempeño computacional.
+
+\section{Etapa 3: Dimensión comercial-temporal y análisis}
+
+La demanda deja de tratarse como agregado semanal y pasa a respetar su
+distribución diaria, lo que obliga a distribuir la oferta de capacidad a lo largo
+de la semana. Por sobre el refinamiento del modelo, esta etapa busca explotar el
+modelo para generar valor: análisis de escenarios --- variaciones en el precio
+del combustible o en los niveles de demanda --- e interpretación económica de las
+soluciones, identificando qué rutas constituyen cuellos de botella, cuánto
+valdría una tonelada adicional de capacidad y qué demanda conviene deliberadamente
+no servir.
+
+\section{Carta Gantt}
+
+La Figura~\ref{fig:gantt} sitúa las tres etapas sobre el calendario del semestre
+y marca los hitos evaluados del curso.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1.05cm, y=0.78cm]
+
+  % ---- parámetros ----
+  \def\nsem{12}          % semanas, desde el lunes 8 de septiembre
+  \def\ntar{6}           % tareas
+
+  % ---- receso de docencia UC (14-18 de septiembre) ----
+  \fill[black!8] (0.857,0.4) rectangle (1.429,{\ntar+0.6});
+  \node[rotate=90, font=\tiny, black!55] at (1.14,{\ntar/2+0.5}) {receso UC};
+
+  % ---- grilla semanal ----
+  \foreach \x in {0,1,...,\nsem} {
+    \draw[black!12] (\x,0.4) -- (\x,{\ntar+0.6});
+  }
+  \foreach \x/\etq in {0/8 sep, 1/15, 2/22, 3/29, 4/6 oct, 5/13, 6/20, 7/27,
+                       8/3 nov, 9/10, 10/17, 11/24} {
+    \node[font=\tiny, black!60, anchor=south] at ({\x+0.5},{\ntar+0.65}) {\etq};
+  }
+
+  % ---- barras: {fila}/{inicio}/{fin}/{etiqueta} ----
+  \foreach \y/\ini/\fin/\etq in {
+      6/0/3.3/{Etapa 1: Modelo base de la red},
+      5/3.3/6.5/{Etapa 2: Realismo operacional},
+      4/6.5/10.5/{Etapa 3: Dimensión comercial-temporal},
+      3/9.5/11.5/{Análisis de escenarios e interpretación},
+      2/4.3/5.6/{Redacción Informe 2},
+      1/10.2/11.6/{Redacción Informe final}} {
+    \fill[black!65, rounded corners=2pt] (\ini,{\y-0.28}) rectangle (\fin,{\y+0.28});
+    \node[font=\scriptsize, anchor=east, align=right] at (-0.25,\y) {\etq};
+  }
+
+  % ---- hitos del curso ----
+  \foreach \x/\etq in {3.0/EV1, 3.286/P2, 5.429/I2, 11.0/P3, 11.429/I3} {
+    \node[diamond, fill=black, inner sep=1.6pt] at (\x,0.05) {};
+    \node[font=\tiny, anchor=north] at (\x,-0.2) {\etq};
+  }
+  \draw[black!30] (0,0.05) -- (\nsem,0.05);
+
+\end{tikzpicture}}
+\caption{Carta Gantt del proyecto. Los rombos marcan los hitos evaluados del
+curso: EV1 (29 de septiembre), Presentación 2 (1 de octubre), Informe 2 (16 de
+octubre), Presentación final (24 de noviembre) e Informe final (27 de noviembre).}
+\label{fig:gantt}
+\end{figure}
+
+\pendiente{ajustar la Carta Gantt al plan real del equipo --- las barras de
+arriba son una propuesta alineada con los hitos del curso, no un compromiso
+tomado --- y considerar agregar una fila con el reparto de responsabilidades
+entre los seis integrantes.}

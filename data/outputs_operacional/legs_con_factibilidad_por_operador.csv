@@ -1,0 +1,152 @@
+origin,dest,block_hours,distance_km,par_od,vel_kmh,pais_origen,pais_destino,factible_SUR,factible_AND,factible_BRA,factible_PAC
+AGT,ASU,0.75,338.0,"('AGT', 'ASU')",450.6666666666667,Brasil,Paraguay,True,True,True,True
+AGT,NVT,1.5,900.0,"('AGT', 'NVT')",600.0,Brasil,Brasil,True,True,True,True
+AGT,SCL,3.0,2025.0,"('AGT', 'SCL')",675.0,Brasil,Chile,True,True,True,True
+AGT,VCP,1.42,838.0,"('AGT', 'VCP')",590.1408450704225,Brasil,Brasil,True,True,True,True
+ANF,SCL,1.92,1212.0,"('ANF', 'SCL')",631.25,Chile,Chile,True,True,True,True
+ASU,BOG,5.33,3775.0,"('ASU', 'BOG')",708.2551594746717,Paraguay,Colombia,True,True,True,True
+ASU,CNF,2.5,1650.0,"('ASU', 'CNF')",660.0,Paraguay,Brasil,True,True,True,True
+ASU,LIM,3.92,2712.0,"('ASU', 'LIM')",691.8367346938776,Paraguay,Perú,True,True,True,True
+ASU,SCL,2.67,1775.0,"('ASU', 'SCL')",664.7940074906368,Paraguay,Chile,True,True,True,True
+ASU,SJK,2.03,1296.0,"('ASU', 'SJK')",638.4236453201971,Paraguay,Brasil,True,True,True,True
+ASU,UIO,5.17,3650.0,"('ASU', 'UIO')",705.9961315280465,Paraguay,Ecuador,True,True,True,True
+ASU,VCP,1.67,1025.0,"('ASU', 'VCP')",613.7724550898204,Paraguay,Brasil,True,True,True,True
+BAQ,UIO,2.08,1338.0,"('BAQ', 'UIO')",643.2692307692307,Colombia,Ecuador,True,True,True,True
+BEL,SID,5.67,4025.0,"('BEL', 'SID')",709.8765432098766,Brasil,Cabo Verde,True,True,True,False
+BOG,MIA,3.67,3500.0,"('BOG', 'MIA')",953.6784741144414,Colombia,Estados Unidos,True,True,True,True
+BOG,MTY,5.33,3775.0,"('BOG', 'MTY')",708.2551594746717,Colombia,México,True,True,True,False
+BOG,PTY,1.75,1665.0,"('BOG', 'PTY')",951.4285714285714,Colombia,Panamá,True,True,True,True
+BOG,UIO,1.67,3330.0,"('BOG', 'UIO')",1994.0119760479042,Colombia,Ecuador,True,True,True,True
+BRU,FRA,1.08,587.0,"('BRU', 'FRA')",543.5185185185185,Bélgica,Alemania,True,True,True,False
+BRU,MAD,2.33,1525.0,"('BRU', 'MAD')",654.5064377682403,Bélgica,España,True,True,True,False
+BRU,SID,6.08,4338.0,"('BRU', 'SID')",713.4868421052631,Bélgica,Cabo Verde,True,True,True,False
+BRU,ZAZ,2.17,1400.0,"('BRU', 'ZAZ')",645.1612903225806,Bélgica,España,True,True,True,False
+BSB,EZE,3.42,2338.0,"('BSB', 'EZE')",683.625730994152,Brasil,Argentina,True,True,True,True
+CCS,BOG,1.92,1212.0,"('BOG', 'CCS')",631.25,Venezuela,Colombia,True,True,True,True
+CCS,UIO,2.83,1900.0,"('CCS', 'UIO')",671.3780918727915,Venezuela,Ecuador,True,True,True,True
+CLO,UIO,1.25,712.0,"('CLO', 'UIO')",569.6,Colombia,Ecuador,True,True,True,True
+CNF,BOG,6.17,4400.0,"('BOG', 'CNF')",713.128038897893,Brasil,Colombia,True,True,True,True
+CNF,VCP,1.25,712.0,"('CNF', 'VCP')",569.6,Brasil,Brasil,True,True,True,True
+CWB,FLN,1.75,1088.0,"('CWB', 'FLN')",621.7142857142857,Brasil,Brasil,True,True,True,True
+CWB,SCL,3.75,2588.0,"('CWB', 'SCL')",690.1333333333333,Brasil,Chile,True,True,True,True
+CWB,VCP,0.92,462.0,"('CWB', 'VCP')",502.17391304347825,Brasil,Brasil,True,True,True,True
+EZE,LIM,5.08,3588.0,"('EZE', 'LIM')",706.2992125984252,Argentina,Perú,True,True,True,True
+EZE,SCL,2.17,2220.0,"('EZE', 'SCL')",1023.0414746543779,Argentina,Chile,True,True,True,True
+EZE,UIO,6.25,4462.0,"('EZE', 'UIO')",713.92,Argentina,Ecuador,True,True,True,True
+FLN,BOG,6.33,4525.0,"('BOG', 'FLN')",714.8499210110584,Brasil,Colombia,True,True,True,True
+FLN,EZE,2.17,1400.0,"('EZE', 'FLN')",645.1612903225806,Brasil,Argentina,True,True,True,True
+FLN,GRU,1.33,775.0,"('FLN', 'GRU')",582.7067669172932,Brasil,Brasil,True,True,True,True
+FLN,SCL,3.67,2525.0,"('FLN', 'SCL')",688.0108991825613,Brasil,Chile,True,True,True,True
+FLN,VCP,1.25,712.0,"('FLN', 'VCP')",569.6,Brasil,Brasil,True,True,True,True
+FRA,SID,6.42,4588.0,"('FRA', 'SID')",714.6417445482866,Alemania,Cabo Verde,True,True,True,False
+GEO,MAO,1.92,1212.0,"('GEO', 'MAO')",631.25,Guyana,Brasil,True,False,True,False
+GEO,UIO,3.42,2338.0,"('GEO', 'UIO')",683.625730994152,Guyana,Ecuador,True,False,True,False
+GIG,NVT,1.5,900.0,"('GIG', 'NVT')",600.0,Brasil,Brasil,True,True,True,True
+GIG,VCP,1.17,650.0,"('GIG', 'VCP')",555.5555555555555,Brasil,Brasil,True,True,True,True
+GRU,BOG,6.42,5435.0,"('BOG', 'GRU')",846.5732087227415,Brasil,Colombia,True,True,True,True
+GRU,MAO,3.83,2650.0,"('GRU', 'MAO')",691.9060052219321,Brasil,Brasil,True,True,True,True
+GRU,POA,1.83,1150.0,"('GRU', 'POA')",628.4153005464481,Brasil,Brasil,True,True,True,True
+GRU,UIO,6.0,4275.0,"('GRU', 'UIO')",712.5,Brasil,Ecuador,True,True,True,True
+GRU,VCP,0.67,74.0,"('GRU', 'VCP')",110.44776119402984,Brasil,Brasil,True,True,True,True
+GUA,MIA,2.5,2870.0,"('GUA', 'MIA')",1148.0,Guatemala,Estados Unidos,True,True,True,False
+GUA,SJO,1.58,963.0,"('GUA', 'SJO')",609.493670886076,Guatemala,Costa Rica,True,True,True,False
+GYE,UIO,0.83,400.0,"('GYE', 'UIO')",481.9277108433735,Ecuador,Ecuador,True,True,True,True
+LAX,BOG,7.33,5275.0,"('BOG', 'LAX')",719.6452933151432,Estados Unidos,Colombia,True,True,True,True
+LAX,MIA,5.25,4815.0,"('LAX', 'MIA')",917.1428571428571,Estados Unidos,Estados Unidos,True,True,True,True
+LAX,SEA,2.75,1838.0,"('LAX', 'SEA')",668.3636363636364,Estados Unidos,Estados Unidos,True,True,True,True
+LIM,BOG,3.08,3330.0,"('BOG', 'LIM')",1081.168831168831,Perú,Colombia,True,True,True,True
+LIM,SCL,3.25,3330.0,"('LIM', 'SCL')",1024.6153846153845,Perú,Chile,True,True,True,True
+LIM,UIO,2.33,1525.0,"('LIM', 'UIO')",654.5064377682403,Perú,Ecuador,True,True,True,True
+MAD,SID,4.67,3275.0,"('MAD', 'SID')",701.2847965738758,España,Cabo Verde,True,True,True,False
+MAO,ASU,3.5,2400.0,"('ASU', 'MAO')",685.7142857142857,Brasil,Paraguay,True,True,True,True
+MAO,BOG,2.83,1900.0,"('BOG', 'MAO')",671.3780918727915,Brasil,Colombia,True,True,True,True
+MAO,GRU,3.75,2588.0,"('GRU', 'MAO')",690.1333333333333,Brasil,Brasil,True,True,True,True
+MAO,UIO,3.25,2212.0,"('MAO', 'UIO')",680.6153846153846,Brasil,Ecuador,True,True,True,True
+MDE,MIA,3.33,2990.0,"('MDE', 'MIA')",897.8978978978979,Colombia,Estados Unidos,True,True,True,True
+MEX,MIA,3.08,4255.0,"('MEX', 'MIA')",1381.4935064935064,México,Estados Unidos,True,True,True,False
+MIA,AGT,8.08,3885.0,"('AGT', 'MIA')",480.8168316831683,Estados Unidos,Brasil,True,True,True,True
+MIA,ANF,7.29,6660.0,"('ANF', 'MIA')",913.5802469135803,Estados Unidos,Chile,True,True,True,True
+MIA,ASU,7.92,7400.0,"('ASU', 'MIA')",934.3434343434343,Estados Unidos,Paraguay,True,True,True,True
+MIA,BAQ,2.67,2500.0,"('BAQ', 'MIA')",936.3295880149813,Estados Unidos,Colombia,True,True,True,True
+MIA,BOG,3.5,3500.0,"('BOG', 'MIA')",1000.0,Estados Unidos,Colombia,True,True,True,True
+MIA,BRU,8.83,9620.0,"('BRU', 'MIA')",1089.4677236693092,Estados Unidos,Bélgica,True,True,True,False
+MIA,CLO,3.58,962.0,"('CLO', 'MIA')",268.7150837988827,Estados Unidos,Colombia,True,True,True,True
+MIA,CNF,8.17,5900.0,"('CNF', 'MIA')",722.1542227662179,Estados Unidos,Brasil,True,True,True,True
+MIA,CWB,8.42,7775.0,"('CWB', 'MIA')",923.396674584323,Estados Unidos,Brasil,True,True,True,True
+MIA,EZE,9.0,10000.0,"('EZE', 'MIA')",1111.111111111111,Estados Unidos,Argentina,True,True,True,True
+MIA,FLN,8.83,7960.0,"('FLN', 'MIA')",901.4722536806341,Estados Unidos,Brasil,True,True,True,True
+MIA,GEO,4.42,4075.0,"('GEO', 'MIA')",921.9457013574661,Estados Unidos,Guyana,True,False,True,False
+MIA,GIG,8.58,7960.0,"('GIG', 'MIA')",927.7389277389277,Estados Unidos,Brasil,True,True,True,True
+MIA,GRU,8.5,9240.0,"('GRU', 'MIA')",1087.0588235294117,Estados Unidos,Brasil,True,True,True,True
+MIA,GUA,2.58,2870.0,"('GUA', 'MIA')",1112.4031007751937,Estados Unidos,Guatemala,True,True,True,False
+MIA,GYE,5.0,4165.0,"('GYE', 'MIA')",833.0,Estados Unidos,Ecuador,True,True,True,True
+MIA,LIM,5.58,5180.0,"('LIM', 'MIA')",928.31541218638,Estados Unidos,Perú,True,True,True,True
+MIA,MAO,5.17,4630.0,"('MAO', 'MIA')",895.551257253385,Estados Unidos,Brasil,True,True,True,True
+MIA,MDE,3.33,2990.0,"('MDE', 'MIA')",897.8978978978979,Estados Unidos,Colombia,True,True,True,True
+MIA,MEX,3.58,4255.0,"('MEX', 'MIA')",1188.5474860335196,Estados Unidos,México,True,True,True,False
+MIA,MVD,9.08,8335.0,"('MIA', 'MVD')",917.9515418502202,Estados Unidos,Uruguay,True,True,True,True
+MIA,NVT,8.58,5370.0,"('MIA', 'NVT')",625.8741258741259,Estados Unidos,Brasil,True,True,True,True
+MIA,PTY,2.92,2500.0,"('MIA', 'PTY')",856.1643835616438,Estados Unidos,Panamá,True,True,True,True
+MIA,SCL,8.33,9620.0,"('MIA', 'SCL')",1154.861944777911,Estados Unidos,Chile,True,True,True,True
+MIA,SDQ,2.25,2960.0,"('MIA', 'SDQ')",1315.5555555555557,Estados Unidos,República Dominicana,True,True,True,True
+MIA,SJK,8.75,8145.0,"('MIA', 'SJK')",930.8571428571429,Estados Unidos,Brasil,True,True,True,True
+MIA,SJO,2.83,2590.0,"('MIA', 'SJO')",915.1943462897526,Estados Unidos,Costa Rica,True,True,True,True
+MIA,UIO,4.17,5330.0,"('MIA', 'UIO')",1278.1774580335732,Estados Unidos,Ecuador,True,True,True,True
+MIA,VCP,8.33,9620.0,"('MIA', 'VCP')",1154.861944777911,Estados Unidos,Brasil,True,True,True,True
+MIA,VIX,8.5,6150.0,"('MIA', 'VIX')",723.5294117647059,Estados Unidos,Brasil,True,True,True,True
+MTY,BOG,5.33,3775.0,"('BOG', 'MTY')",708.2551594746717,México,Colombia,True,True,True,False
+MVD,BOG,6.5,4650.0,"('BOG', 'MVD')",715.3846153846154,Uruguay,Colombia,True,True,True,True
+MVD,EZE,0.92,462.0,"('EZE', 'MVD')",502.17391304347825,Uruguay,Argentina,True,True,True,True
+MVD,SCL,2.58,1713.0,"('MVD', 'SCL')",663.953488372093,Uruguay,Chile,True,True,True,True
+MVD,UIO,6.5,4650.0,"('MVD', 'UIO')",715.3846153846154,Uruguay,Ecuador,True,True,True,True
+MVD,VCP,2.33,1525.0,"('MVD', 'VCP')",654.5064377682403,Uruguay,Brasil,True,True,True,True
+NVT,EZE,2.5,1650.0,"('EZE', 'NVT')",660.0,Brasil,Argentina,True,True,True,True
+NVT,VCP,1.17,650.0,"('NVT', 'VCP')",555.5555555555555,Brasil,Brasil,True,True,True,True
+POA,SAL,8.92,6462.0,"('POA', 'SAL')",724.4394618834081,Brasil,El Salvador,True,True,True,True
+PTY,LAX,6.42,4588.0,"('LAX', 'PTY')",714.6417445482866,Panamá,Estados Unidos,True,True,True,True
+PTY,UIO,1.92,1212.0,"('PTY', 'UIO')",631.25,Panamá,Ecuador,True,True,True,True
+REC,SID,4.25,2962.0,"('REC', 'SID')",696.9411764705883,Brasil,Cabo Verde,True,True,True,False
+SAL,BOG,2.92,1962.0,"('BOG', 'SAL')",671.9178082191781,El Salvador,Colombia,True,True,True,True
+SAL,MIA,2.75,1838.0,"('MIA', 'SAL')",668.3636363636364,El Salvador,Estados Unidos,True,True,True,True
+SCL,BOG,6.08,6660.0,"('BOG', 'SCL')",1095.3947368421052,Chile,Colombia,True,True,True,True
+SCL,EZE,1.92,2220.0,"('EZE', 'SCL')",1156.25,Chile,Argentina,True,True,True,True
+SCL,GRU,3.75,4165.0,"('GRU', 'SCL')",1110.6666666666667,Chile,Brasil,True,True,True,True
+SCL,LIM,3.75,3330.0,"('LIM', 'SCL')",888.0,Chile,Perú,True,True,True,True
+SCL,MDE,6.33,4525.0,"('MDE', 'SCL')",714.8499210110584,Chile,Colombia,True,True,True,True
+SCL,MIA,8.67,9620.0,"('MIA', 'SCL')",1109.5732410611304,Chile,Estados Unidos,True,True,True,True
+SCL,UIO,5.5,6100.0,"('SCL', 'UIO')",1109.090909090909,Chile,Ecuador,True,True,True,True
+SDQ,UIO,3.58,2463.0,"('SDQ', 'UIO')",687.9888268156425,República Dominicana,Ecuador,True,True,True,True
+SEA,MIA,6.0,5740.0,"('MIA', 'SEA')",956.6666666666666,Estados Unidos,Estados Unidos,True,True,True,True
+SID,BRU,5.92,4212.0,"('BRU', 'SID')",711.4864864864865,Cabo Verde,Bélgica,True,True,True,False
+SID,BSB,6.0,4275.0,"('BSB', 'SID')",712.5,Cabo Verde,Brasil,True,True,True,False
+SID,CWB,7.75,5588.0,"('CWB', 'SID')",721.0322580645161,Cabo Verde,Brasil,True,True,True,False
+SID,EZE,9.5,6900.0,"('EZE', 'SID')",726.3157894736842,Cabo Verde,Argentina,True,True,True,False
+SID,FLN,7.75,5588.0,"('FLN', 'SID')",721.0322580645161,Cabo Verde,Brasil,True,True,True,False
+SID,MVD,9.25,6712.0,"('MVD', 'SID')",725.6216216216217,Cabo Verde,Uruguay,True,True,True,False
+SID,SJK,6.5,4650.0,"('SID', 'SJK')",715.3846153846154,Cabo Verde,Brasil,True,True,True,False
+SID,VCP,6.5,4650.0,"('SID', 'VCP')",715.3846153846154,Cabo Verde,Brasil,True,True,True,False
+SJK,GRU,1.25,712.0,"('GRU', 'SJK')",569.6,Brasil,Brasil,True,True,True,True
+SJK,VCP,1.17,650.0,"('SJK', 'VCP')",555.5555555555555,Brasil,Brasil,True,True,True,True
+SJO,GUA,1.58,963.0,"('GUA', 'SJO')",609.493670886076,Costa Rica,Guatemala,True,True,True,False
+SJO,MIA,2.75,2590.0,"('MIA', 'SJO')",941.8181818181819,Costa Rica,Estados Unidos,True,True,True,True
+UIO,BEL,5.0,3525.0,"('BEL', 'UIO')",705.0,Ecuador,Brasil,True,True,True,True
+UIO,MIA,4.0,5330.0,"('MIA', 'UIO')",1332.5,Ecuador,Estados Unidos,True,True,True,True
+UIO,PTY,2.08,1338.0,"('PTY', 'UIO')",643.2692307692307,Ecuador,Panamá,True,True,True,True
+VCP,ASU,2.0,1275.0,"('ASU', 'VCP')",637.5,Brasil,Paraguay,True,True,True,True
+VCP,BOG,5.92,6570.0,"('BOG', 'VCP')",1109.7972972972973,Brasil,Colombia,True,True,True,True
+VCP,CCS,6.0,4275.0,"('CCS', 'VCP')",712.5,Brasil,Venezuela,True,True,True,True
+VCP,CWB,1.0,525.0,"('CWB', 'VCP')",525.0,Brasil,Brasil,True,True,True,True
+VCP,EZE,2.83,1900.0,"('EZE', 'VCP')",671.3780918727915,Brasil,Argentina,True,True,True,True
+VCP,FLN,2.0,1275.0,"('FLN', 'VCP')",637.5,Brasil,Brasil,True,True,True,True
+VCP,GRU,0.67,74.0,"('GRU', 'VCP')",110.44776119402984,Brasil,Brasil,True,True,True,True
+VCP,LIM,5.08,3588.0,"('LIM', 'VCP')",706.2992125984252,Brasil,Perú,True,True,True,True
+VCP,MAO,3.67,2525.0,"('MAO', 'VCP')",688.0108991825613,Brasil,Brasil,True,True,True,True
+VCP,MDE,5.83,4150.0,"('MDE', 'VCP')",711.8353344768439,Brasil,Colombia,True,True,True,True
+VCP,MVD,2.58,1713.0,"('MVD', 'VCP')",663.953488372093,Brasil,Uruguay,True,True,True,True
+VCP,POA,1.58,963.0,"('POA', 'VCP')",609.493670886076,Brasil,Brasil,True,True,True,True
+VCP,REC,3.0,2025.0,"('REC', 'VCP')",675.0,Brasil,Brasil,True,True,True,True
+VCP,SCL,4.08,4535.0,"('SCL', 'VCP')",1111.5196078431372,Brasil,Chile,True,True,True,True
+VCP,SID,6.5,4650.0,"('SID', 'VCP')",715.3846153846154,Brasil,Cabo Verde,True,True,True,False
+VCP,UIO,5.92,6570.0,"('UIO', 'VCP')",1109.7972972972973,Brasil,Ecuador,True,True,True,True
+VIX,FLN,2.08,1338.0,"('FLN', 'VIX')",643.2692307692307,Brasil,Brasil,True,True,True,True
+ZAZ,SID,4.75,3338.0,"('SID', 'ZAZ')",702.7368421052631,España,Cabo Verde,True,True,True,False

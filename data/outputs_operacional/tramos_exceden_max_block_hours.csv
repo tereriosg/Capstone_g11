@@ -1,0 +1,4 @@
+origin,dest,block_hours,distance_km,par_od
+MIA,MVD,9.08,8335.0,"('MIA', 'MVD')"
+SID,EZE,9.5,6900.0,"('EZE', 'SID')"
+SID,MVD,9.25,6712.0,"('MVD', 'SID')"

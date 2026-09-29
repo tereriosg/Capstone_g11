@@ -1,0 +1,164 @@
+%=======================================================================
+%  ICS2122 · Taller de Investigación Operativa · Grupo 11
+%  Informe 1 — P5: Diseño de itinerario de una flota carguera
+%
+%  Compilar (Overleaf: pdfLaTeX + BibTeX):
+%     1. pdflatex Informe1
+%     2. bibtex   Informe1
+%     3. pdflatex Informe1   (dos veces)
+%
+%  Todo lo que falta por escribir está marcado con \pendiente{...}, que
+%  sale en rojo y con el rótulo PENDIENTE. Antes de entregar: buscar
+%  "pendiente" en el .tex, no debe quedar ninguno.
+%=======================================================================
+
+\documentclass[pdftex,spanish]{pucthesis}
+
+%--------------------------------------------------- idioma y codificación
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting,es-nodecimaldot,es-tabla]{babel}
+
+%--------------------------------------------------- figuras y flotantes
+% Si Overleaf corta la compilación por tiempo, cambiar la línea de abajo por
+%     \usepackage[draft]{graphicx}
+% Las figuras salen como recuadros con su nombre y el documento compila en
+% segundos; sirve para revisar texto y estructura. Volver a la versión normal
+% para el PDF que se entrega.
+\usepackage{graphicx}
+\usepackage{float}
+\floatstyle{boxed}
+\restylefloat{figure}
+\usepackage{subfigure}
+\usepackage{xcolor}
+
+%--------------------------------------------------- matemáticas
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+%--------------------------------------------------- tipografía
+% El lineamiento pide Times New Roman 11 pt. `times` da la Times;
+% pucthesis.cls fuerza 12 pt al cargar amsbook, y `\changefontsizes`
+% lo recalcula todo a 11 pt sin tocar la clase.
+\usepackage{times}
+\usepackage{scrextend}
+\changefontsizes{11pt}
+
+%--------------------------------------------------- tablas
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+
+%--------------------------------------------------- Carta Gantt
+\usepackage{tikz}
+\usetikzlibrary{calc,shapes.geometric}
+
+%--------------------------------------------------- bibliografía y enlaces
+\usepackage{etoolbox}
+\apptocmd{\sloppy}{\hbadness 10000\relax}{}{}
+\usepackage[hidelinks,pdfusetitle,pdfdisplaydoctitle]{hyperref}
+\usepackage[notocbib]{apacite}
+\usepackage{doi}
+\renewcommand{\doitext}{}
+
+%--------------------------------------------------- marca de pendientes
+% Borrar esta macro (y sus usos) antes de entregar.
+\newcommand{\pendiente}[1]{\textcolor{red}{\textbf{[PENDIENTE:} #1\textbf{]}}}
+
+\begin{document}
+
+\mdate{11 de septiembre de 2026}
+\version{1}
+
+\title[Diseño de itinerario de una flota carguera\\ GRUPO 11]
+      {\bf Diseño de itinerario de una flota carguera\\ GRUPO 11}
+\author[Integrantes:]{Integrantes:\\
+\textnormal{\small{
+Rubén Ariztía\\
+Tomás Bustamante\\
+Sebastián Covarrubias\\
+María Isabel Fernández\\
+Teresita Ríos\\
+Antonio Vergara}
+}
+}
+
+\address{Escuela de Ingenier\'ia\\
+         Pontificia Universidad Cat\'olica de Chile\\
+         Vicu\~na Mackenna 4860\\
+         Santiago, Chile\\
+         {\it Tel.\/} : 56 (2) 354-2000}
+
+% \pendiente{confirmar los nombres del profesor guía y del ayudante tutor}
+\advisor    {\textbf{Profesor Guía:} \pendiente{nombre}}
+\ogrsmember {\textbf{Ayudante Tutor:} \pendiente{nombre}}
+\date       {Septiembre 2026}
+\copyrightname {Grupo 11}
+\copyrightyear {2026}
+
+%------------------------------------------------------------ portada
+\NoChapterPageNumber
+\pagenumbering{roman}
+\maketitle
+
+%------------------------------------------------------------ índices
+% Los índices no cuentan para el límite de 20 páginas.
+\pdfbookmark{\contentsname}{toc}
+\tableofcontents
+\phantomsection \label{listoffigures}
+\listoffigures
+\phantomsection \label{listoftables}
+\listoftables
+\cleardoublepage
+
+%============================================================ CUERPO
+% Desde acá corren las 20 páginas máximas (sin portada, índices ni anexos).
+\pagenumbering{arabic}
+
+\chapter[RESUMEN]{Resumen}
+\input{./chapters/resumen.tex}
+
+\chapter[INTRODUCCIÓN]{Introducción}
+\input{./chapters/introduccion.tex}
+
+\chapter[DESCRIPCIÓN DEL PROBLEMA]{Descripción detallada del problema} \label{ch:problema}
+\input{./chapters/problema.tex}
+
+\chapter[DISCUSIÓN METODOLÓGICA]{Discusión metodológica} \label{ch:metodologia}
+\input{./chapters/metodologia.tex}
+
+\chapter[PASOS FUTUROS]{Pasos futuros} \label{ch:pasos}
+\input{./chapters/pasos_futuros.tex}
+
+\chapter[CONCLUSIONES]{Conclusiones}
+\input{./chapters/conclusiones.tex}
+
+%============================================================ BIBLIOGRAFÍA
+\cleardoublepage
+\phantomsection \label{references}
+\bibliographystyle{apacite}
+\renewcommand{\bibname}{BIBLIOGRAFÍA}
+% Mientras no haya citas en el texto, \nocite{*} evita que BibTeX falle y
+% muestra todas las entradas del .bib. BORRAR esta línea cuando el capítulo
+% de metodología ya cite lo que corresponde.
+\nocite{*}
+\bibliography{Informe1}
+
+%============================================================ ANEXOS
+% Según el lineamiento, el contenido de los apéndices debe ser
+% estrictamente complementario (formato APA); no sirven para esquivar
+% el límite de páginas.
+\appendix
+
+\newpage
+\section[Declaración de uso de Inteligencia Artificial]{Declaración de uso de Inteligencia Artificial}
+\label{anexo:ia}
+\input{./chapters/anexo_ia.tex}
+
+\newpage
+\section[Figuras complementarias del análisis de datos]{Figuras complementarias del análisis de datos}
+\label{anexo:figuras}
+\input{./chapters/anexo_figuras.tex}
+
+\end{document}

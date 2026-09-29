@@ -1,0 +1,121 @@
+% Rúbrica: 50 puntos — el ítem más pesado del informe.
+% «Se presentan las posibles metodologías atingentes de resolución del problema,
+% abordando tanto aspectos positivos como negativos de estas.»
+%
+% Este capítulo es el que el equipo tiene que escribir de fondo: requiere la
+% revisión bibliográfica y el criterio del grupo. Acá queda la estructura, las
+% familias de métodos candidatas y la tabla comparativa que la rúbrica pide
+% llenar. Cada \pendiente marca una decisión o una redacción que falta.
+
+\section{Revisión bibliográfica}
+% El lineamiento la pide explícitamente: «se espera que hayan hecho una revisión
+% de bibliografía para conocer más sobre el problema, sus posibles complejidades».
+% La rúbrica de la presentación le asigna 10 de 60 puntos por separado.
+
+\pendiente{escribir la revisión bibliográfica: cómo se ha abordado en la
+literatura el diseño de itinerarios y la asignación de flota en transporte aéreo,
+qué se hereda del caso de pasajeros y qué es propio de carga (la carga se
+consolida, se transborda y no reclama asiento). Entre 4 y 6 referencias bien
+usadas rinden más que una lista larga. El archivo \texttt{Informe1.bib} trae
+candidatos de partida --- hay que leerlos y verificar cada cita antes de usarla.}
+
+\pendiente{conectar explícitamente cada hallazgo de la literatura con este
+problema; la rúbrica evalúa que la revisión «resulte útil para abordar el
+problema», no que exista.}
+
+\section{Naturaleza del problema}
+
+El problema pertenece a la familia de los problemas de \textbf{diseño de redes de
+transporte con ruteo de recursos}, y admite más de una forma de ser representado
+y resuelto. La elección de la formulación, de las simplificaciones asumidas y del
+método de solución constituye una parte central del trabajo.
+
+Dos flujos conviven en la red y deben representarse acopladamente: el de las
+\textbf{aeronaves}, que describen rotaciones cerradas sobre el catálogo de
+tramos, y el de la \textbf{carga}, que viaja sobre los vuelos programados y puede
+transbordar en el hub. El acoplamiento es la decisión de modelamiento más
+importante: la capacidad disponible para la carga en un arco depende de qué avión
+--- y con qué \emph{payload} --- fue asignado a ese arco.
+
+\pendiente{explicar con qué representación se propone capturar ese acoplamiento
+y por qué. El enunciado pide explícitamente «analizar cómo se vinculan y proponer
+una representación que capture ese acoplamiento».}
+
+\section{Metodologías candidatas}
+
+\pendiente{completar la Tabla~\ref{tab:metodologias} con las ventajas y
+desventajas de cada familia --- la rúbrica exige «aspectos positivos como
+negativos» --- y agregar o eliminar filas según lo que el equipo decida
+efectivamente considerar. Cada fila debería quedar respaldada por al menos una
+referencia.}
+
+\begin{table}[H]
+\centering
+\caption{Familias de metodologías consideradas para abordar el problema.}
+\label{tab:metodologias}
+\small
+\begin{tabular}{@{}p{3.6cm}p{4.0cm}p{2.5cm}p{2.5cm}@{}}
+\toprule
+\textbf{Familia} & \textbf{Idea} & \textbf{A favor} & \textbf{En contra} \\
+\midrule
+Programación entera mixta sobre red espacio-tiempo &
+Nodos (aeropuerto, tiempo) y arcos de vuelo, tierra y espera; rotaciones como
+flujo de aviones &
+\pendiente{} & \pendiente{} \\[2pt]
+Formulación basada en arcos &
+Variables por tramo y avión, con conservación de flujo &
+\pendiente{} & \pendiente{} \\[2pt]
+Formulación basada en rutas con generación de columnas &
+Variables por rotación completa, generadas dinámicamente &
+\pendiente{} & \pendiente{} \\[2pt]
+Descomposición (Benders, Lagrangiana) &
+Separar la decisión de vuelos de la asignación de carga &
+\pendiente{} & \pendiente{} \\[2pt]
+Heurísticas y \emph{matheurísticas} &
+Construcción y mejora local sobre soluciones factibles &
+\pendiente{} & \pendiente{} \\[2pt]
+Simulación &
+Evaluar itinerarios propuestos bajo variabilidad de demanda &
+\pendiente{} & \pendiente{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Metodología escogida y justificación}
+
+\pendiente{argumentar cuál se escoge para la Etapa~1 y por qué, reconociendo sus
+limitaciones. No hace falta comprometerse con el método definitivo del proyecto
+completo --- el lineamiento acepta que esto cambie ---, pero sí hay que mostrar
+que la elección está fundamentada.}
+
+\section{Elementos del modelo}
+% El lineamiento: «No necesitan formulaciones matemáticas detalladas en esta
+% etapa, pero deberían tener una idea del modelo».
+
+\subsection{Decisiones}
+\pendiente{enumerar las decisiones principales: qué tramos vuela cada avión, en
+qué orden, cuántas veces, y cuánta carga de cada OD viaja en cada vuelo.}
+
+\subsection{Función objetivo}
+El objetivo es maximizar el margen neto de la red: los ingresos por la carga
+efectivamente transportada, valorizada a la tarifa por kilo de su par
+origen-destino, menos los costos operacionales, que comprenden el costo por hora
+de bloque del operador, el \emph{handling} por tonelada y las tasas de
+aterrizaje.
+
+\pendiente{precisar si se incorpora algún término adicional --- penalizaciones
+por incumplimiento de frecuencias mínimas, por ejemplo --- o si esas se modelan
+como restricciones duras.}
+
+\subsection{Restricciones}
+\pendiente{organizar las restricciones en grupos: capacidad de transporte,
+balance de flota y rotación cerrada, satisfacción de demanda por OD, conservación
+de la carga en tránsito, tiempos mínimos en tierra, derechos de tráfico, escalas
+técnicas, límite de vuelo continuo, ventanas de mantenimiento y frecuencias
+mínimas. Indicar cuáles entran en la Etapa~1 y cuáles se difieren a la Etapa~2.}
+
+\subsection{Supuestos y simplificaciones}
+\pendiente{dejar explícitos los supuestos --- por ejemplo, que no se fijan
+horarios exactos de salida y llegada, que la carga es divisible, o el tratamiento
+que se dará a los tres tramos anómalos --- y qué se pierde con cada uno. La
+rúbrica valora que las simplificaciones estén declaradas y justificadas.}

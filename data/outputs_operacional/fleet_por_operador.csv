@@ -1,0 +1,5 @@
+operator,n_aviones,payload_prom,payload_min,payload_max,payload_total
+AND,8,52.25,50,54,418
+SUR,7,52.285714285714285,50,54,366
+BRA,2,51.0,50,52,102
+PAC,2,51.0,50,52,102
