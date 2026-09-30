@@ -29,6 +29,14 @@ def margen_tramo(origen, destino, salida, avion, d_pendiente):
     return ingreso - mapas[operador][origen][destino]["costo"]
 
 
+# Formato chileno: punto para miles, coma para decimales (5.037.460 · 78,38 %)
+def fmt(x, dec=0):
+    return f"{x:,.{dec}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+def pct(x, dec=2):
+    return fmt(100 * x, dec) + " %"
+
+
 ### Desarrollo de la heurística ###
 
 # Fase 1: ruteo #
@@ -174,7 +182,7 @@ if __name__ == "__main__":
     resumen["ok"] = [(t == info[a]["base"]) and (l <= f)
                      for a, t, l, f in zip(resumen.index, resumen["termina_en"],
                                            resumen["llegada_final"], resumen["fin_ventana"])]
-    print(resumen.round(1).to_string())
+    print(resumen.to_string(float_format=lambda x: fmt(x, 1)))
     print("Todos vuelven a su base a tiempo:", resumen["ok"].all())
 
     # Fase 2: KPIs (mismo orden que la tabla del grupo; ↳ = variante o descomposición)
@@ -196,31 +204,31 @@ if __name__ == "__main__":
     h_disponibles = sum(a["fin"] - a["ini"] for a in aviones)
 
     kpis = [
-        ("Margen neto semanal", f"USD {vuelos['margen'].sum():,.0f}"),
-        ("↳ Ingreso", f"USD {ingreso:,.0f}"),
-        ("↳ Costo de manipulación", f"USD {vuelos['costo_manip'].sum():,.0f}"),
-        ("↳ Costo de vuelos (horas + tasas)", f"USD {vuelos['costo_vuelo'].sum():,.0f}"),
-        (f"Demanda atendida (t, sobre total {t_total:,.1f} t)", f"{carga / t_total:.2%}"),
-        (f"↳ sobre demanda directa ({t_directa:,.1f} t)", f"{carga / t_directa:.2%}"),
-        ("↳ en USD, sobre ingreso potencial total", f"{ingreso / usd_total:.2%}"),
-        ("↳ en USD, sobre ingreso potencial directo", f"{ingreso / usd_directa:.2%}"),
-        ("↳ Toneladas transportadas", f"{carga:,.1f} t"),
-        ("↳ Demanda directa no atendida", f"{t_directa - carga:,.1f} t"),
-        ("↳ Demanda sin vuelo directo (excluida)", f"{t_total - t_directa:,.1f} t"),
-        ("Factor de ocupación (t / capacidad)", f"{carga / vuelos['capacidad'].sum():.2%}"),
-        ("↳ ponderado por horas", f"{(vuelos['carga'] * vuelos['horas']).sum() / (vuelos['capacidad'] * vuelos['horas']).sum():.2%}"),
-        ("↳ solo vuelos con carga", f"{carga / vuelos.loc[vuelos['carga'] > 0, 'capacidad'].sum():.2%}"),
+        ("Margen neto semanal", f"USD {fmt(vuelos['margen'].sum())}"),
+        ("↳ Ingreso", f"USD {fmt(ingreso)}"),
+        ("↳ Costo de manipulación", f"USD {fmt(vuelos['costo_manip'].sum())}"),
+        ("↳ Costo de vuelos (horas + tasas)", f"USD {fmt(vuelos['costo_vuelo'].sum())}"),
+        (f"Demanda atendida (t, sobre total {fmt(t_total, 1)} t)", f"{pct(carga / t_total)}"),
+        (f"↳ sobre demanda directa ({fmt(t_directa, 1)} t)", f"{pct(carga / t_directa)}"),
+        ("↳ en USD, sobre ingreso potencial total", f"{pct(ingreso / usd_total)}"),
+        ("↳ en USD, sobre ingreso potencial directo", f"{pct(ingreso / usd_directa)}"),
+        ("↳ Toneladas transportadas", f"{fmt(carga, 1)} t"),
+        ("↳ Demanda directa no atendida", f"{fmt(t_directa - carga, 1)} t"),
+        ("↳ Demanda sin vuelo directo (excluida)", f"{fmt(t_total - t_directa, 1)} t"),
+        ("Factor de ocupación (t / capacidad)", f"{pct(carga / vuelos['capacidad'].sum())}"),
+        ("↳ ponderado por horas", f"{pct((vuelos['carga'] * vuelos['horas']).sum() / (vuelos['capacidad'] * vuelos['horas']).sum())}"),
+        ("↳ solo vuelos con carga", f"{pct(carga / vuelos.loc[vuelos['carga'] > 0, 'capacidad'].sum())}"),
         ("Vuelos totales", f"{len(vuelos)}"),
         ("Vuelos de reposicionamiento (0 t)", f"{len(repos)}"),
         ("↳ en tramos sin demanda directa", f"{sum((o, x) not in tarifa for o, x in zip(repos['origen'], repos['destino']))}"),
         ("↳ tramo más repetido", "{}→{} ({})".format(*repos.groupby(["origen", "destino"]).size().idxmax(),
                                                      repos.groupby(["origen", "destino"]).size().max())),
-        ("Proporción de reposicionamiento (vuelos)", f"{len(repos) / len(vuelos):.2%}"),
-        ("↳ en horas de vuelo", f"{repos['horas'].sum() / horas:.2%}"),
-        (f"Cumplimiento de frecuencias (rutas, {rutas_ok} de {len(frec)})", f"{rutas_ok / len(frec):.2%}"),
-        (f"↳ vuelos cubiertos ({vuelos_cubiertos} de {frec['min_weekly_freq'].sum()})", f"{vuelos_cubiertos / frec['min_weekly_freq'].sum():.2%}"),
-        (f"Utilización de flota (horas / {len(aviones)} × 168)", f"{horas / (len(aviones) * 168):.2%}"),
-        (f"↳ sobre horas disponibles ({h_disponibles:,.0f} h)", f"{horas / h_disponibles:.2%}"),
+        ("Proporción de reposicionamiento (vuelos)", f"{pct(len(repos) / len(vuelos))}"),
+        ("↳ en horas de vuelo", f"{pct(repos['horas'].sum() / horas)}"),
+        (f"Cumplimiento de frecuencias (rutas, {rutas_ok} de {len(frec)})", f"{pct(rutas_ok / len(frec))}"),
+        (f"↳ vuelos cubiertos ({vuelos_cubiertos} de {frec['min_weekly_freq'].sum()})", f"{pct(vuelos_cubiertos / frec['min_weekly_freq'].sum())}"),
+        (f"Utilización de flota (horas / {len(aviones)} × 168)", f"{pct(horas / (len(aviones) * 168))}"),
+        (f"↳ sobre horas disponibles ({fmt(h_disponibles)} h)", f"{pct(horas / h_disponibles)}"),
         ("↳ Aviones que vuelan", f"{vuelos['avion'].nunique()} de {len(aviones)}"),
     ]
     tabla_kpis = pd.DataFrame(kpis, columns=["Indicador", "Resultado"])
