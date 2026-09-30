@@ -15,7 +15,7 @@ I1 2026-1.pdf
 .DS_Store
 __pycache__/
 *.pyc
-*.aux
+*.auxx
 *.log
 *.out
 *.toc
@@ -33,3 +33,8 @@ Modelo/
 # En Proyecto solo van los lineamientos
 Proyecto/*
 !Proyecto/Lineamientos*
+
+# Notas de data (solo locales)
+data/datos_para_el_modelo.md
+data/hallazgos_principales.md
+data/notas_datos_*.md

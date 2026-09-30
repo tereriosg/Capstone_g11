@@ -1,26 +1,26 @@
 Indicador,Resultado
-Margen neto semanal,"USD 5,037,460"
-↳ Ingreso,"USD 16,314,365"
-↳ Costo de manipulación,"USD 451,668"
-↳ Costo de vuelos (horas + tasas),"USD 10,825,238"
-"Demanda atendida (t, sobre total 13,376.8 t)",78.38%
-"↳ sobre demanda directa (13,067.1 t)",80.24%
-"↳ en USD, sobre ingreso potencial total",78.55%
-"↳ en USD, sobre ingreso potencial directo",81.54%
-↳ Toneladas transportadas,"10,485.0 t"
-↳ Demanda directa no atendida,"2,582.1 t"
-↳ Demanda sin vuelo directo (excluida),309.7 t
-Factor de ocupación (t / capacidad),63.03%
-↳ ponderado por horas,64.47%
-↳ solo vuelos con carga,86.35%
+Margen neto semanal,USD 5.037.695
+↳ Ingreso,USD 16.314.365
+↳ Costo de manipulación,USD 451.432
+↳ Costo de vuelos (horas + tasas),USD 10.825.238
+"Demanda atendida (t, sobre total 13.376,8 t)","78,38 %"
+"↳ sobre demanda directa (13.067,1 t)","80,24 %"
+"↳ en USD, sobre ingreso potencial total","78,55 %"
+"↳ en USD, sobre ingreso potencial directo","81,54 %"
+↳ Toneladas transportadas,"10.485,0 t"
+↳ Demanda directa no atendida,"2.582,1 t"
+↳ Demanda sin vuelo directo (excluida),"309,7 t"
+Factor de ocupación (t / capacidad),"63,03 %"
+↳ ponderado por horas,"64,47 %"
+↳ solo vuelos con carga,"86,35 %"
 Vuelos totales,318
 Vuelos de reposicionamiento (0 t),86
 ↳ en tramos sin demanda directa,13
 ↳ tramo más repetido,MIA→BOG (53)
-Proporción de reposicionamiento (vuelos),27.04%
-↳ en horas de vuelo,26.36%
-"Cumplimiento de frecuencias (rutas, 21 de 25)",84.00%
-↳ vuelos cubiertos (92 de 99),92.93%
-Utilización de flota (horas / 19 × 168),39.59%
-"↳ sobre horas disponibles (3,024 h)",41.78%
+Proporción de reposicionamiento (vuelos),"27,04 %"
+↳ en horas de vuelo,"26,36 %"
+"Cumplimiento de frecuencias (rutas, 21 de 25)","84,00 %"
+↳ vuelos cubiertos (92 de 99),"92,93 %"
+Utilización de flota (horas / 19 × 168),"39,59 %"
+↳ sobre horas disponibles (3.024 h),"41,78 %"
 ↳ Aviones que vuelan,16 de 19
