@@ -1,4 +1,7 @@
 import networkx as nx
+import pandas as pd
+from pathlib import Path
+from datos import ventanas_aviones, demanda_directa
 from datos import cargar_datos, filtrar_tramos, tramos_por_operador, agregar_costos
 
 ### Este archivo fue creado con uso de Inteligencia Artificial. Nosotros lo fuimos revisando y corrigiendo.
@@ -51,6 +54,31 @@ def preparar_red():
     return d, validos, mapas, regreso
 
 
+def exportar(d, validos, mapas, regreso):
+    carpeta = Path(__file__).resolve().parent / "resultados" / "insumos"
+    carpeta.mkdir(parents=True, exist_ok=True)
+
+    # 1. Tramos de cada operador (después de podar), con horas y costo
+    filas = [{"operador": op, "origen": o, "destino": dd, "horas": a["horas"], "costo": a["costo"]}
+             for op, G in mapas.items() for o, dd, a in G.edges(data=True)]
+    pd.DataFrame(filas).to_csv(carpeta / "tramos_por_operador.csv", index=False)
+
+    # 2. Horas de regreso a la base desde cada aeropuerto
+    filas = [{"operador": op, "base": base, "aeropuerto": a, "horas_regreso": h}
+             for (op, base), tabla in regreso.items() for a, h in tabla.items()]
+    pd.DataFrame(filas).to_csv(carpeta / "tiempos_regreso.csv", index=False)
+
+    # 3. Aviones en orden de prioridad, con sus ventanas
+    pd.DataFrame(ventanas_aviones(d)).to_csv(carpeta / "aviones.csv", index=False)
+
+    # 4. Demanda directa por ruta y día, con su tarifa
+    demanda, tarifa = demanda_directa(d, validos)
+    filas = [{"origen": o, "destino": dd, "dia": dia, "toneladas": t, "tarifa_usd_t": tarifa[(o, dd)]}
+             for (o, dd, dia), t in demanda.items()]
+    pd.DataFrame(filas).to_csv(carpeta / "demanda_directa.csv", index=False)
+
+    print("Insumos exportados en", carpeta)
+
 if __name__ == "__main__":
     d, validos, mapas, regreso = preparar_red()
 
@@ -65,3 +93,5 @@ if __name__ == "__main__":
     print(f"\nBRA volviendo a GRU desde MIA: {regreso[('BRA', 'GRU')]['MIA']:.2f} h")
 
     print("\nFlecha SUR MIA→BOG:", mapas["SUR"]["MIA"]["BOG"])
+
+    exportar(d, validos, mapas, regreso)
